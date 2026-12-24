@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PATTERNS, read, knot, pack, unpack, SIDE } from '../src/pattern.js';
+import { match, crossing, N, WARP, WEFT, slips } from '../src/weave.js';
+const cells = Object.fromEntries(Object.entries(PATTERNS).map(([k, v]) => [k, read(v)]));
+test('every pattern is whole, mirrored and repeats', () => { for (const k in cells) for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) { const c = knot(cells[k], x, y); assert.equal(c, knot(cells[k], SIDE - 1 - x, y)); assert.equal(c, knot(cells[k], x - SIDE, y + SIDE)); } });
+test('at home with no slip, every crossing agrees', () => { for (const k in cells) assert.deepEqual(match(cells[k]), { all: N * N, same: N * N, share: 1 }); });
+test('one knot out of place breaks some of it, and it comes back a full repeat away', () => { for (const k in cells) { const off = match(cells[k], { dx: 3 }).share; assert.ok(off < 0.95 && off > 0.2, `${k} ${off}`); assert.equal(match(cells[k], { dx: SIDE * 3 }).share, 1); assert.equal(match(cells[k], { dy: SIDE * 3 }).share, 1); } });
+test('more slip, less match', () => { for (const k in cells) { const s = [0, 1, 3, 6].map((slip) => match(cells[k], { slip }).share); for (let i = 1; i < 4; i++) assert.ok(s[i] < s[i - 1], `${k} ${s}`); } });
+test('dyeing one sheet only leaves the other plain', () => { for (let i = 0; i < N; i += 7) { assert.equal(crossing(cells.Lattice, i, i, { dye: 'warp' })[1], 'w'); assert.equal(crossing(cells.Lattice, i, i, { dye: 'weft' })[0], 'w'); } });
+test('sheets that do not touch make no cloth', () => assert.deepEqual(match(cells.Lattice, { dx: N }), { all: 0, same: 0, share: 0 }));
+test('slips stay in range and do not repeat', () => { for (const a of [WARP, WEFT]) assert.ok(a.every((v) => v >= -1 && v <= 1)); assert.notDeepEqual(WARP, WEFT); assert.deepEqual(slips(41), WARP); });
+test('a drawn pattern survives a link', () => { for (const k in cells) assert.equal(unpack(pack(cells[k])), cells[k]); for (const bad of ['', '999999r', '288z', '<script>', '287r']) assert.equal(unpack(bad), null); });

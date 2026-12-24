@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dyed first: a pattern that exists before the cloth</title>
+<meta name="description" content="In double ikat, both sets of thread are dyed before the cloth is woven. Slide them together and watch the pattern lock. Then draw your own.">
+<meta name="theme-color" content="#0d4537">
+<meta property="og:title" content="Dyed first: a pattern that exists before the cloth">
+<meta property="og:description" content="In double ikat, both sets of thread are dyed before the cloth is woven. Slide them together and watch the pattern lock.">
+<meta property="og:image" content="https://tringytrongy.github.io/dyed-first/media/card.png">
+<meta property="og:url" content="https://tringytrongy.github.io/dyed-first/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/kumar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage">
+    <div class="view" id="view">
+      <canvas id="cloth" role="img" aria-label="Two sheets of dyed thread, one running up and down, one side to side. Where they cross they make cloth."></canvas>
+      <div class="say">
+        <h1>Dyed first</h1>
+        <p id="lead">Nothing here is printed. Both sheets of thread were dyed before they met. Drag one across the other.</p>
+        <p class="state" id="state"></p>
+      </div>
+    </div>
+    <div class="desk">
+      <label class="wide">Distance apart <input type="range" id="apart" min="0" max="100" value="100"></label>
+      <label class="wide">Threads slipped <input type="range" id="slip" min="0" max="60" value="8"></label>
+      <label>Dyed <select id="dye"><option value="both">Both sheets</option><option value="warp">Only the upright</option><option value="weft">Only the sideways</option></select></label>
+      <label>Pattern <select id="which"></select></label>
+      <button class="go" id="weave">Weave it</button>
+    </div>
+    <p class="sr" id="heard" role="status"></p>
+  </section>
+  <section class="tell draw" id="draw">
+    <div>
+      <h2>Draw one, then weave it</h2>
+      <p>Each square is a knot, three threads wide. The left half is mirrored on the right, and the whole thing repeats twice each way.</p>
+      <div class="inks" id="inks" role="radiogroup" aria-label="Colour of thread"></div>
+      <p class="acts"><button class="go" id="mine">Weave mine</button> <button id="blank">Clear to red</button> <button id="link">Copy link</button></p>
+      <p id="note" role="status"></p>
+    </div>
+    <canvas id="grid" width="480" height="480" tabindex="0" role="application" aria-label="Drawing grid, 24 by 24. Arrow keys move, space paints."></canvas>
+  </section>
+  <section class="tell">
+    <h2>What is going on</h2>
+    <div class="cols">
+      <p>This way of making cloth is called double ikat. The upright threads, the warp, are tied and dyed with the pattern. So are the sideways threads, the weft. Only then does anyone weave.</p>
+      <p>Look at either sheet alone and the pattern is already there, thin and full of gaps. At every crossing one thread sits on top and hides the other. The colour is only solid if both were dyed the same at that spot.</p>
+      <p>The best known Indian double ikat is the patola of Patan, in Gujarat. One sari can take a team of eight weavers around six months.</p>
+      <p>Slide “Threads slipped” up a little and the edges turn feathery. That blur is a mark of ikat, because dyed threads are so hard to line up. Good weavers keep it small, and collectors often like it.</p>
+    </div>
+  </section>
+  <section class="tell last">
+    <h2>What I left out</h2>
+    <div class="cols">
+      <p>These patterns are mine. I drew the elephants and parrots because patola have them, but these are not copies of any traditional design.</p>
+      <p>Real threads are tied, dyed, untied and tied again, once for each colour. I skip all of that and hand you the finished threads.</p>
+      <p>A real sari has far more threads than the 144 each way that you see here.</p>
+      <p>Where I read about it: <a href="https://en.wikipedia.org/wiki/Patola_sari">Patola sari</a>, <a href="https://en.wikipedia.org/wiki/Ikat">Ikat</a>, and <a href="https://www.thebetterindia.com/241046/gujarat-patan-patola-india-traditonal-sari-saree-how-to-buy-cost-make-handmade-history-lakhs-india-gop94/amp/">The Better India on the Salvi weavers of Patan</a>.</p>
+    </div>
+    <p class="end">Made by <a href="https://github.com/TringyTrongy">Viswes</a>. <a href="https://github.com/TringyTrongy/dyed-first">Code and tests on GitHub</a>.</p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
