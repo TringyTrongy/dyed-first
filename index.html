@@ -29,7 +29,7 @@
     <div class="desk">
       <label class="wide">Distance apart <input type="range" id="apart" min="0" max="100" value="100"></label>
       <label class="wide">Threads slipped <input type="range" id="slip" min="0" max="60" value="8"></label>
-      <label>Dyed <select id="dye"><option value="both">Both sheets</option><option value="warp">Only the upright</option><option value="weft">Only the sideways</option></select></label>
+      <label>Dyed sheet <select id="dye"><option value="both">Both</option><option value="warp">Upright</option><option value="weft">Sideways</option></select></label>
       <label>Pattern <select id="which"></select></label>
       <button class="go" id="weave">Weave it</button>
     </div>
@@ -40,7 +40,7 @@
       <h2>Draw one, then weave it</h2>
       <p>Each square is a knot, three threads wide. The left half is mirrored on the right, and the whole thing repeats twice each way.</p>
       <div class="inks" id="inks" role="radiogroup" aria-label="Colour of thread"></div>
-      <p class="acts"><button class="go" id="mine">Weave mine</button> <button id="blank">Clear to red</button> <button id="link">Copy link</button></p>
+      <p class="acts"><button class="go" id="mine">Weave mine</button> <button id="undo" disabled>Undo</button> <button id="blank">Clear to red</button> <button id="link">Copy link</button></p>
       <p id="note" role="status"></p>
     </div>
     <canvas id="grid" width="480" height="480" tabindex="0" role="application" aria-label="Drawing grid, 24 by 24. Arrow keys move, space paints."></canvas>
